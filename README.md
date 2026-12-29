@@ -4,6 +4,12 @@ Panou colaborativ de proiect, cu actualizare în timp real. Proiect la Tehnologi
 
 **Stadiu:** M1. Există designul și un schelet care pornește. Autentificarea, proiectele, sarcinile și timpul real urmează în M2.
 
+## Echipa
+
+- Andrei Bucur ([andreibucur1](https://github.com/andreibucur1))
+- Budea Eduard-Andrei ([Budea-Eduard-Andrei](https://github.com/Budea-Eduard-Andrei))
+- Toma Balca ([TomaBalca](https://github.com/TomaBalca))
+
 ## Pornire
 
 Ai nevoie de Node.js 22.12 sau mai nou.

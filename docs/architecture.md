@@ -2,6 +2,47 @@
 
 Cerințele și invariantele (INV-1 … INV-7) sunt definite în [requirements.md](requirements.md).
 
+## Privire de ansamblu
+
+```mermaid
+flowchart TB
+    subgraph browser[Browser]
+        ui[Interfața React]
+    end
+    subgraph node[Server Node.js]
+        api[API REST<br/>Express]
+        rules[Reguli de business<br/>mașina de stări, permisiuni]
+        sse[Flux SSE]
+        cal[Adaptor calendar]
+    end
+    db[(SQLite<br/>prin Sequelize)]
+    ext[Sărbători legale<br/>serviciu extern sau simulator]
+
+    ui -->|cereri HTTP/JSON| api
+    api --> rules
+    rules -->|modificare + eveniment| db
+    rules -->|după salvare| sse
+    db -->|evenimente pierdute| sse
+    sse -->|evenimente| ui
+    api --> cal
+    cal --> ext
+```
+
+| Componentă | Responsabilitate | Folder |
+|---|---|---|
+| Interfața | afișează datele, trimite cereri, primește evenimente | `client/` |
+| API-ul | autentificare, validare, permisiuni, răspunsuri | `server/` |
+| Mașina de stări | decide ce tranziții sunt permise | `shared/` |
+| Fluxul SSE | anunță membrii conectați și retrimite evenimentele pierdute | `server/` |
+| Adaptorul de calendar | izolează aplicația de serviciul extern; dacă acesta nu răspunde, aplicația merge mai departe | `server/` |
+| Baza de date | păstrează datele și impune constrângerile | `server/migrations/` |
+
+Serverul este un singur proces. Modificarea și evenimentul ei se salvează în aceeași tranzacție.
+
+Interfața nu accesează direct baza sau serviciul extern. Toate modificările trec prin API, unde se verifică drepturile. În producție, același proces livrează și interfața construită.
+
+Diagrama arată arhitectura țintă. În M1 există scheletul serverului și al interfeței, schema bazei și mașina de stări.
+
 ## 1. Modelul de date
 
 Bază de date: SQLite, accesată prin Sequelize.
