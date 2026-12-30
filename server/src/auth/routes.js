@@ -2,11 +2,9 @@ import { Router } from 'express';
 import { UniqueConstraintError } from 'sequelize';
 import { z } from 'zod';
 import { ApiError, parseBody } from '../errors.js';
+import { emailSchema as email } from '../validation.js';
 import { hashPassword, verifyPassword } from './passwords.js';
 import { COOKIE_NAME, SESSION_DURATION_MS, createSession, requireAuth } from './sessions.js';
-
-const email = z.string('Emailul este obligatoriu.').trim().toLowerCase()
-  .pipe(z.email('Emailul nu este valid.').max(254, 'Emailul este prea lung.'));
 
 const registerSchema = z.strictObject({
   email,

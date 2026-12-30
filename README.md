@@ -2,7 +2,7 @@
 
 Panou colaborativ de proiect, cu actualizare în timp real. Proiect la Tehnologii Web 2026–2027, tema 2, pachetele **RTM** și **STA**.
 
-**Stadiu:** M2, în lucru. API-ul de autentificare este gata. Urmează proiectele, sarcinile, timpul real și interfața.
+**Stadiu:** M2, în lucru. API-ul pentru conturi, proiecte și membri este gata. Urmează sarcinile, timpul real și interfața.
 
 ## Echipa
 

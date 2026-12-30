@@ -196,7 +196,7 @@ Toate adresele încep cu `/api`. „M” înseamnă doar managerul proiectului.
 | `GET /projects/:id/members` | membru | lista membrilor |
 | `POST /projects/:id/members` | M | adaugă după email |
 | `PATCH /projects/:id/members/:userId` | M | schimbă rolul |
-| `DELETE /projects/:id/members/:userId` | M | scoate din proiect |
+| `DELETE /projects/:id/members/:userId` | M sau utilizatorul însuși | scoate din proiect, respectiv iese din proiect |
 | `GET /projects/:id/boards` | membru | lista panourilor |
 | `POST /projects/:id/boards` | M | creează un panou cu cele cinci coloane |
 | `GET /boards/:id` | membru | coloanele, sarcinile și `lastEventId` |
@@ -250,6 +250,14 @@ Starea se schimbă numai prin `/transitions`. `PATCH /tasks/:id` refuză câmpul
 | 409 | versiune veche, tranziție nepermisă sau altă regulă încălcată |
 
 Cine nu este în proiect primește 404, nu 403, ca să nu afle că proiectul există.
+
+### Accesul la proiect
+
+Toate verificările trec prin `server/src/projects/access.js`: întâi apartenența la proiect (404), apoi rolul (403). La scrieri, verificarea se face în aceeași tranzacție cu modificarea, deci folosește rolul actual, nu pe cel de la începutul cererii.
+
+Tranzacțiile de scriere se execută pe rând, printr-o coadă ținută în procesul serverului. De exemplu, dacă doi manageri se retrogradează reciproc în același timp, a doua cerere vede rezultatul primei și este refuzată.
+
+**Limite:** coada funcționează pentru un singur proces de server. Un manager poate afla dacă un email are cont, încercând să-l adauge în proiect.
 
 ### Autentificare
 
