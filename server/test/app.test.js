@@ -1,24 +1,12 @@
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createApp } from '../src/app.js';
 import { openDatabase } from '../src/db.js';
+import { startTestApp } from './helpers.js';
 
-let dir, file, sequelize, app;
+let file, sequelize, app, stop;
 
-beforeAll(async () => {
-  dir = mkdtempSync(path.join(tmpdir(), 'taskboard-'));
-  file = path.join(dir, 'test.sqlite');
-  sequelize = await openDatabase(file);
-  app = createApp({ sequelize });
-});
-
-afterAll(async () => {
-  await sequelize.close();
-  rmSync(dir, { recursive: true, force: true });
-});
+beforeAll(async () => ({ file, sequelize, app, stop } = await startTestApp()));
+afterAll(() => stop());
 
 describe('scheletul serverului', () => {
   it('GET /api/health confirmă serverul și baza', async () => {

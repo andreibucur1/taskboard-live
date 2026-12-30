@@ -184,7 +184,7 @@ Toate adresele încep cu `/api`. „M” înseamnă doar managerul proiectului.
 
 | Metodă și adresă | Rol | Ce face |
 |---|---|---|
-| `POST /auth/register` | – | creează un cont |
+| `POST /auth/register` | – | creează un cont și autentifică utilizatorul |
 | `POST /auth/login` | – | autentifică și setează cookie-ul de sesiune |
 | `POST /auth/logout` | autentificat | încheie sesiunea |
 | `GET /auth/me` | autentificat | utilizatorul curent |
@@ -253,7 +253,13 @@ Cine nu este în proiect primește 404, nu 403, ca să nu afle că proiectul exi
 
 ### Autentificare
 
-Sesiunea este ținută într-un cookie `HttpOnly`, `SameSite=Lax`, iar în producție și `Secure`. În bază se păstrează numai hash-ul tokenului. `EventSource` trimite cookie-ul automat, dar nu permite un header `Authorization`.
+Sesiunea este ținută într-un cookie `HttpOnly`, `SameSite=Lax`, valabil 7 zile. Când aplicația rulează prin HTTPS, `COOKIE_SECURE=true` îl marchează și `Secure`. În bază se păstrează numai hash-ul tokenului, iar logout-ul șterge sesiunea de pe server. `EventSource` trimite cookie-ul automat, dar nu permite un header `Authorization`.
+
+Parolele au între 8 și 128 de caractere și se păstrează ca hash `scrypt`, cu salt propriu. La login, răspunsul este același pentru parolă greșită și pentru email inexistent.
+
+Interfața și API-ul au aceeași origine, deci serverul nu trimite headere CORS. În dezvoltare, Vite redirecționează `/api` către server.
+
+**Limite:** încercările repetate de parolă nu sunt blocate. La crearea contului, mesajul „există deja un cont” arată că emailul este folosit.
 
 ## 3. Timp real
 

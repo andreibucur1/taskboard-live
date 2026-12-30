@@ -1,13 +1,19 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import cookieParser from 'cookie-parser';
 import express from 'express';
+import { authRoutes } from './auth/routes.js';
+import { ApiError, errorHandler } from './errors.js';
+import { defineModels } from './models.js';
 
 const CLIENT_DIST = path.join(import.meta.dirname, '../../client/dist');
 
-export function createApp({ sequelize }) {
+export function createApp({ sequelize, cookieSecure = false }) {
+  const models = defineModels(sequelize);
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
+  app.use(cookieParser());
 
   app.get('/api/health', async (req, res) => {
     try {
@@ -18,8 +24,10 @@ export function createApp({ sequelize }) {
     }
   });
 
-  app.use('/api', (req, res) => {
-    res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Resursa nu există.', details: {} } });
+  app.use('/api/auth', authRoutes({ models, cookieSecure }));
+
+  app.use('/api', () => {
+    throw new ApiError(404, 'NOT_FOUND', 'Resursa nu există.');
   });
 
   // În producție, serverul livrează și interfața construită cu `npm run build`.
@@ -28,16 +36,6 @@ export function createApp({ sequelize }) {
     app.get('/{*path}', (req, res) => res.sendFile(path.join(CLIENT_DIST, 'index.html')));
   }
 
-  app.use((err, req, res, next) => {
-    if (res.headersSent) return next(err);
-    const badRequest = err.status >= 400 && err.status < 500;
-    if (!badRequest) console.error(err);
-    res.status(badRequest ? err.status : 500).json({
-      error: badRequest
-        ? { code: 'BAD_REQUEST', message: 'Cererea nu este validă.', details: {} }
-        : { code: 'INTERNAL_ERROR', message: 'A apărut o eroare pe server.', details: {} },
-    });
-  });
-
+  app.use(errorHandler);
   return app;
 }
