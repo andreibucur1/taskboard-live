@@ -205,7 +205,7 @@ Toate adresele încep cu `/api`. „M” înseamnă doar managerul proiectului.
 | `POST /boards/:id/tasks` | membru | creează o sarcină |
 | `GET /tasks/:id` | membru | detaliile sarcinii |
 | `PATCH /tasks/:id` | membru, conform cerințelor | titlu, descriere, dată-limită, responsabil |
-| `DELETE /tasks/:id` | M | șterge |
+| `DELETE /tasks/:id?version=` | M | șterge |
 | `POST /tasks/:id/transitions` | conform mașinii de stări | schimbă starea |
 | `GET /tasks/:id/comments` | membru | lista comentariilor |
 | `POST /tasks/:id/comments` | membru | adaugă un comentariu |
@@ -234,6 +234,31 @@ Starea se schimbă numai prin `/transitions`. `PATCH /tasks/:id` refuză câmpul
 ### Versiunea
 
 `PATCH`, `DELETE` și tranzițiile pe sarcini cer versiunea pe care o are clientul. Fără ea, răspunsul este 400. Dacă este veche, răspunsul este 409, cu varianta actuală a sarcinii în `details`.
+
+### Editarea unei sarcini
+
+`PATCH /tasks/:id` primește versiunea și câmpurile de schimbat. Câmpurile trimise cu valoarea pe care o au deja sunt ignorate, iar o cerere fără schimbări nu produce versiune nouă sau eveniment. Dacă măcar un câmp schimbat este interzis utilizatorului, toată cererea este refuzată cu 403, iar `details.fields` spune care.
+
+Regulile pe câmpuri sunt în `shared/taskPermissions.js`, folosite de server ca să decidă și de interfață ca să afișeze doar ce e permis.
+
+### Lista de sarcini
+
+`GET /projects/:id/tasks` întoarce `{ tasks, page, pageSize, total }`.
+
+| Parametru | Valori |
+|---|---|
+| `boardId` | id-ul panoului |
+| `status` | una dintre cele cinci stări |
+| `assigneeId` | id-ul responsabilului sau `none` |
+| `q` | text căutat în titlu |
+| `dueFrom`, `dueTo` | interval pentru data-limită, `AAAA-LL-ZZ` |
+| `sort` | `createdAt` (implicit), `updatedAt`, `dueDate`, `title` |
+| `order` | `asc` (implicit), `desc` |
+| `page`, `pageSize` | implicit 1 și 20; maximum 100 pe pagină |
+
+La valori egale, ordinea este fixată de `id`, ca aceeași sarcină să nu apară pe două pagini. Sarcinile fără dată-limită sunt ultimele, în ambele ordini.
+
+**Limite:** căutarea nu ține cont de majuscule doar pentru literele fără diacritice. Dacă apar sarcini noi în timp ce utilizatorul trece de la o pagină la alta, conținutul paginilor se poate deplasa.
 
 ### Erori
 

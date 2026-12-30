@@ -2,6 +2,13 @@
 
 export const STATUSES = ['todo', 'in_progress', 'blocked', 'in_review', 'done'];
 
+export const STATUS_LABELS = {
+  todo: 'De făcut', in_progress: 'În lucru', blocked: 'Blocat', in_review: 'În revizuire', done: 'Finalizat',
+};
+
+// INV-4: în aceste stări, sarcina are întotdeauna un responsabil.
+export const ACTIVE_STATUSES = ['in_progress', 'blocked', 'in_review'];
+
 export const TRANSITIONS = {
   start: { from: 'todo', to: 'in_progress', actor: 'assigneeOrManager', requiresAssignee: true },
   block: { from: 'in_progress', to: 'blocked', actor: 'assigneeOrManager', requiresReason: true },

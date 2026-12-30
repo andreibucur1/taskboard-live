@@ -1,6 +1,6 @@
 # Plan de teste — taskboard-live
 
-**Stare:** plan stabilit în M1. Sunt scrise testele pentru mașina de stări, schelet, autentificare, proiecte și membri.
+**Stare:** plan stabilit în M1. Sunt scrise testele pentru mașina de stări, schelet, autentificare, proiecte, membri, panouri și sarcini.
 
 ## 1. Tipuri de teste
 
@@ -65,7 +65,17 @@ Praguri propuse de specificație pentru backend: **cel puțin 70% statement și 
 
 Se exclud configurațiile, migrările și scripturile de seed. Raportul final descrie și ce a rămas insuficient testat, cu riscurile asociate.
 
-## 8. Pe etape
+## 8. Problemă cunoscută: Node 24.15.0 pe Windows
+
+Pe un calculator de dezvoltare cu Windows 11, procesul Node s-a oprit uneori în timpul testelor, cu codul `0xC0000409`, fără ca vreun test să pice.
+
+| Probă | Node 24.15.0 | Node 24.24.0 |
+|---|---:|---:|
+| Suita completă, cu o conexiune HTTP nouă la fiecare cerere | 4 din 12 rulări oprite | 0 din 12 |
+
+Oprirea a apărut și într-un script care folosea doar Node, fără codul proiectului. Cauza exactă din Node nu a fost identificată. Testele folosesc acum conexiuni păstrate deschise, ceea ce o face mai rară, iar soluția recomandată este actualizarea Node.
+
+## 9. Pe etape
 
 | Etapă | Teste |
 |---|---|

@@ -2,7 +2,7 @@
 
 Panou colaborativ de proiect, cu actualizare în timp real. Proiect la Tehnologii Web 2026–2027, tema 2, pachetele **RTM** și **STA**.
 
-**Stadiu:** M2, în lucru. API-ul pentru conturi, proiecte și membri este gata. Urmează sarcinile, timpul real și interfața.
+**Stadiu:** M2, în lucru. API-ul pentru conturi, proiecte, membri, panouri și sarcini este gata. Urmează schimbarea stărilor, timpul real și interfața.
 
 ## Echipa
 
@@ -12,7 +12,7 @@ Panou colaborativ de proiect, cu actualizare în timp real. Proiect la Tehnologi
 
 ## Pornire
 
-Ai nevoie de Node.js 22.12 sau mai nou.
+Ai nevoie de Node.js 22.12 sau mai nou. **Pe Windows, din seria 24 folosește 24.24 sau mai nou:** cu 24.15.0, procesul s-a oprit uneori brusc în timpul testelor (cod `0xC0000409`).
 
 ```
 npm install

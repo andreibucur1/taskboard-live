@@ -32,6 +32,7 @@ Rolul se stabilește **pe proiect**: aceeași persoană poate fi manager într-u
 | Editează titlul și descrierea | orice sarcină | doar cele create de el sau asignate lui | nu |
 | Stabilește data-limită | oricând | doar la crearea sarcinii | nu |
 | Asignează o sarcină | oricui din proiect | doar sieși, dacă sarcina e liberă | nu |
+| Scoate responsabilul | da, dacă sarcina nu e activă | doar pe sine, cât timp sarcina e în „De făcut” | nu |
 | Comentează | da | da | nu |
 | Șterge o sarcină | da | nu | nu |
 | Schimbă starea | conform secțiunii 4 | conform secțiunii 4 | nu |
