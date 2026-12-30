@@ -1,7 +1,6 @@
-import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { hashPassword, verifyPassword } from '../src/auth/passwords.js';
-import { startTestApp } from './helpers.js';
+import { request, startTestApp } from './helpers.js';
 
 const ana = { email: 'ana@example.test', name: 'Ana', password: 'parola-de-test' };
 const credentials = { email: ana.email, password: ana.password };

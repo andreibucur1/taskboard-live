@@ -1,21 +1,13 @@
-import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { startTestApp } from './helpers.js';
+import { createUser, request, startTestApp } from './helpers.js';
 
 let app, sequelize, stop;
 let ana, dan, mihai, strain; // fiecare: { id, email, api }
 let projectId;
 
-async function createUser(name) {
-  const api = request.agent(app);
-  const email = `${name.toLowerCase()}@example.test`;
-  const res = await api.post('/api/auth/register').send({ email, name, password: 'parola-de-test' });
-  return { id: res.body.user.id, email, api };
-}
-
 beforeAll(async () => {
   ({ app, sequelize, stop } = await startTestApp());
-  [ana, dan, mihai, strain] = await Promise.all(['Ana', 'Dan', 'Mihai', 'Strain'].map(createUser));
+  [ana, dan, mihai, strain] = await Promise.all(['Ana', 'Dan', 'Mihai', 'Strain'].map((name) => createUser(app, name)));
 });
 afterAll(() => stop());
 
@@ -48,6 +40,12 @@ describe('proiecte', () => {
     expect(mine).toEqual([{ id: projectId, name: 'Licență', role: 'manager', createdAt: expect.any(String) }]);
     expect((await mihai.api.get('/api/projects')).body.projects[0].role).toBe('member');
     expect((await strain.api.get('/api/projects')).body.projects).toEqual([]);
+  });
+
+  it('data are același format la creare și la citire', async () => {
+    const { project } = (await ana.api.post('/api/projects').send({ name: 'Nou' })).body;
+    expect((await ana.api.get(`/api/projects/${project.id}`)).body.project).toEqual(project);
+    expect(project.createdAt).toMatch(/^\d{4}-\d\d-\d\dT.*Z$/);
   });
 
   it('managerul redenumește, iar același nume nu produce încă un eveniment', async () => {

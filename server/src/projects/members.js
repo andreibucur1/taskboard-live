@@ -1,7 +1,6 @@
+import { ACTIVE_STATUSES } from '../../../shared/workflow.js';
 import { ApiError } from '../errors.js';
 import { getMembership, requireManager } from './access.js';
-
-const ACTIVE_STATUSES = ['in_progress', 'blocked', 'in_review'];
 
 export const publicMember = ({ userId, role, user }) => ({ userId, name: user.name, email: user.email, role });
 

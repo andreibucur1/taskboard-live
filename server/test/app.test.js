@@ -1,7 +1,6 @@
-import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { openDatabase } from '../src/db.js';
-import { startTestApp } from './helpers.js';
+import { request, startTestApp } from './helpers.js';
 
 let file, sequelize, app, stop;
 

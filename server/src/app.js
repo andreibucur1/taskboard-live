@@ -4,10 +4,12 @@ import cookieParser from 'cookie-parser';
 import express from 'express';
 import { authRoutes } from './auth/routes.js';
 import { requireAuth } from './auth/sessions.js';
+import { boardRoutes, projectBoardRoutes } from './boards/routes.js';
 import { createWriter } from './db.js';
 import { ApiError, errorHandler } from './errors.js';
 import { defineModels } from './models.js';
 import { projectRoutes } from './projects/routes.js';
+import { projectTaskRoutes, taskRoutes } from './tasks/routes.js';
 
 const CLIENT_DIST = path.join(import.meta.dirname, '../../client/dist');
 
@@ -30,7 +32,11 @@ export function createApp({ sequelize, cookieSecure = false }) {
 
   app.use('/api/auth', authRoutes({ models, cookieSecure }));
 
-  app.use('/api/projects', requireAuth(models), projectRoutes({ models, write }));
+  const context = { models, write };
+  app.use(['/api/projects', '/api/boards', '/api/tasks'], requireAuth(models));
+  app.use('/api/projects', projectRoutes(context), projectBoardRoutes(context), projectTaskRoutes(context));
+  app.use('/api/boards', boardRoutes(context));
+  app.use('/api/tasks', taskRoutes(context));
 
   app.use('/api', () => {
     throw new ApiError(404, 'NOT_FOUND', 'Resursa nu există.');
