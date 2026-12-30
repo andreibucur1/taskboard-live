@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { QueryTypes, Sequelize } from 'sequelize';
+import { QueryTypes, Sequelize, Transaction } from 'sequelize';
 
 const MIGRATIONS_DIR = path.join(import.meta.dirname, '../migrations');
 
@@ -10,6 +10,18 @@ export async function openDatabase(file) {
   const sequelize = new Sequelize({ dialect: 'sqlite', storage: file, logging: false });
   await migrate(sequelize);
   return sequelize;
+}
+
+// Tranzacțiile de scriere se execută pe rând. SQLite permite oricum o singură scriere la un
+// moment dat, iar așa fiecare tranzacție citește starea lăsată de cea dinainte.
+export function createWriter(sequelize) {
+  let last = Promise.resolve();
+  return (work) => {
+    const run = () => sequelize.transaction({ type: Transaction.TYPES.IMMEDIATE }, work);
+    const result = last.then(run);
+    last = result.catch(() => {});
+    return result;
+  };
 }
 
 // Rulează migrările noi, în ordine. SQLite reține în user_version câte au fost aplicate.

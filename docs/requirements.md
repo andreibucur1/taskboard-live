@@ -26,6 +26,7 @@ Rolul se stabilește **pe proiect**: aceeași persoană poate fi manager într-u
 | Vede proiectul, sarcinile, comentariile și istoricul | da | da | nu |
 | Primește evenimente în timp real | da | da | nu |
 | Adaugă sau scoate membri, schimbă roluri | da | nu | nu |
+| Iese singur din proiect | da, dacă nu e ultimul manager | da | nu |
 | Creează panouri, redenumește coloane | da | nu | nu |
 | Creează sarcini | da | da | nu |
 | Editează titlul și descrierea | orice sarcină | doar cele create de el sau asignate lui | nu |
@@ -114,8 +115,8 @@ Criterii:
 - **F2.2** Un membru obișnuit nu poate adăuga, scoate sau promova pe nimeni.
 - **F2.3** Același utilizator nu poate fi adăugat de două ori.
 - **F2.4** Un utilizator scos pierde imediat accesul, inclusiv conexiunea în timp real deja deschisă.
-- **F2.5** Ultimul manager nu poate fi scos sau retrogradat.
-- **F2.6** Un membru cu sarcini active (INV-4) nu poate fi scos până când acestea nu sunt reasignate.
+- **F2.5** Ultimul manager nu poate fi scos sau retrogradat și nu poate ieși.
+- **F2.6** Un membru cu sarcini active (INV-4) nu poate fi scos și nu poate ieși până când acestea nu sunt reasignate.
 
 ### F3. Doi membri editează aceeași sarcină
 

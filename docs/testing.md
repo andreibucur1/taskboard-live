@@ -1,6 +1,6 @@
 # Plan de teste — taskboard-live
 
-**Stare:** plan stabilit în M1. Sunt scrise testele pentru mașina de stări, schelet și autentificare.
+**Stare:** plan stabilit în M1. Sunt scrise testele pentru mașina de stări, schelet, autentificare, proiecte și membri.
 
 ## 1. Tipuri de teste
 
