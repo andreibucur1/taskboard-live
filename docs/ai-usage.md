@@ -15,6 +15,7 @@ Commit-urile nu menționează instrumentul AI. Folosirea lui este declarată aic
 | M1, documente | a propus și a redactat cerințele, schema, API-ul, ADR-urile, modelul de sarcină și planul de teste | a discutat și a aprobat deciziile; a cerut separarea drepturilor de editare |
 | M1, schelet | a generat serverul, interfața minimă, mașina de stări și testele | *de completat de echipă: ce a fost inspectat și verificat* |
 | M1, completări | a redactat diagrama de ansamblu și descrierea componentelor | a cerut completarea; *de completat: ce s-a verificat* |
+| M2, autentificare | a propus planul, a generat API-ul și testele | Budea Eduard-Andrei a condus scrierea codului și a testelor, iar Toma Balca rularea, verificarea și documentarea; *de completat de fiecare: ce a inspectat și verificat* |
 
 ## 3. Verificări făcute de agent
 

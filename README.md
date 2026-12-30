@@ -2,7 +2,7 @@
 
 Panou colaborativ de proiect, cu actualizare în timp real. Proiect la Tehnologii Web 2026–2027, tema 2, pachetele **RTM** și **STA**.
 
-**Stadiu:** M1. Există designul și un schelet care pornește. Autentificarea, proiectele, sarcinile și timpul real urmează în M2.
+**Stadiu:** M2, în lucru. API-ul de autentificare este gata. Urmează proiectele, sarcinile, timpul real și interfața.
 
 ## Echipa
 
@@ -29,6 +29,7 @@ Configurarea este opțională: copiază `.env.example` ca `.env` și modifică v
 |---|---|
 | `npm run dev` | pornește serverul și interfața pentru dezvoltare |
 | `npm test` | rulează testele |
+| `npm run test:coverage` | rulează testele și scrie raportul de coverage în `coverage/` |
 | `npm run build` | construiește interfața pentru producție |
 | `npm start` | pornește serverul, care livrează și interfața construită |
 
